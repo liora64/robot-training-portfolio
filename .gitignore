@@ -1,0 +1,17 @@
+# Office 临时锁文件（打开 Word/PPT/Excel 时自动生成，不可提交）
+~$*
+*.tmp
+
+# 系统与编辑器杂项
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 数据处理的中间结果（原始数据要保留）
+data/processed/
