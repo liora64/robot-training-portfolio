@@ -4,6 +4,7 @@
 > 按本仓约定「同一份文件不在两边各存一份，需要引用时贴链接」。
 
 - 团队仓：https://github.com/liora64/Track-B-Magnetic-Wall-Climbing-Robot
+- 对应 Issue：**[#16 [W2-03] 电气系统设计、独立CAD建模与控制接口测试](https://github.com/liora64/Track-B-Magnetic-Wall-Climbing-Robot/issues/16)**（负责人：组长）
 - 归档分支：`feat/liora64-w2-bringup`（PR 合并后可把链接里的分支名换成 `main`）
 - 新建 PR：https://github.com/liora64/Track-B-Magnetic-Wall-Climbing-Robot/pull/new/feat/liora64-w2-bringup
 
@@ -25,7 +26,7 @@
 |---|---|
 | 岗位 | 组长 / 集成协调 |
 | 负责边界 | 电源与安全链路（W2-01、W2-03）、BOM 与预算台账（W2-02）、验证流程与记录规范（W2-04） |
-| 可核验证据 | 团队仓分支 `feat/liora64-w2-bringup` 的提交记录 + 对应 PR |
+| 可核验证据 | [Issue #16](https://github.com/liora64/Track-B-Magnetic-Wall-Climbing-Robot/issues/16) + 团队仓分支 `feat/liora64-w2-bringup`（commit `35e3012`）+ 对应 PR |
 
 ## 三、状态说明（不要误读）
 
@@ -33,4 +34,25 @@
 - `module_test_plan.md` 第 9 节的 W2 验收汇总，没有实测数据的项按约定标「未测」，不写「通过」。
 - BOM 中缺失的关键参数（电机堵转/启动电流、DC-DC 最大输出电流、开关直流额定）在实测补齐前不作已知条件使用。
 
+## 四、与 Issue #16 验收项的对照
+
+| Issue #16 要求 | 状态 | 说明 / 证据位置 |
+|---|---|---|
+| 核对最新 BOM | 部分完成 | `bom_check.md`：逐件核对并标出缺失参数，**兼容性未验证** |
+| 12V/5V 电源分配方案 | 完成（方案） | `power_distribution.md` |
+| 完整电气连接图 | 完成（方案） | `electrical_connection.md`，Mermaid 接线图 + 接线流程 |
+| 低风险模块验证流程 | 完成（计划） | `module_test_plan.md`，含安全检查表与记录模板 |
+| ESP32/TB6612/电机/编码器接口核对 | 部分完成 | 引脚与信号已列；**编码器电平、堵转电流 BOM 未给** |
+| 启动/堵转电流与电源、驱动板匹配 | **未完成** | 需实测，现无数据 |
+| 急停硬件断电方案审核 | 部分完成 | 方案与切断路径已写，**未做断电实测** |
+| 编码器读取程序 | **未完成** | 本批只有串口最小程序 |
+| 200ms 通信超时保护 | **未完成** | 仅写入测试计划模块 D |
+| 程序整合与编译测试 | 部分完成 | 仅 `ESP32_Serial_Test.ino` 编译验证（GPIO/PWM 未写） |
+| 主底盘 CAD 建模（任务二） | **未完成** | 不在本批交付范围 |
+| GPIO/PWM 接口测试程序（任务三） | **未完成** | 需补 `firmware/interface_test/` 与测试记录 |
+
+> 结论：这批材料覆盖 Issue #16 的**设计方案部分**，不构成任务完成。合并 PR 时不要勾选「主底盘 CAD」「GPIO 和 PWM 测试程序」两项验收框。
+
 <sub>更新：2026-11-30 ｜ W2</sub>
+
+
